@@ -2,33 +2,44 @@
 
 [![Test](https://github.com/andrewzxlin/rag-knowledgebase-evals/actions/workflows/test.yml/badge.svg)](https://github.com/andrewzxlin/rag-knowledgebase-evals/actions/workflows/test.yml)
 
-一個用來展示 **LLM Engineer / RAG / Agentic Workflow** 基本能力的作品集專案。它會讀取本地知識庫文件，切 chunk，做 retrieval，產生有 citations 的回答，並用 eval cases 驗證 retrieval 品質與低信心行為。
+一個可以讀取知識庫、找出相關段落、附上引用來源，並在信心不足時拒絕亂答的 RAG 小系統。
 
-> 第一版不依賴外部 API，使用 deterministic term-vector retrieval。這讓專案 clone 後可以直接跑 demo 和 tests，也方便面試時解釋 RAG 系統的每個工程步驟。
+你問一個問題後，這個工具會幫你產出：
 
-## 這個專案展示什麼
+- 回答
+- 引用來源
+- retrieval score
+- confidence
+- low-confidence flag
+- 被取回的 chunks
 
-- Knowledge base ingestion
-- Chunking with overlap
-- Vector-like retrieval
-- Cosine similarity ranking
-- Citations
-- Confidence / low-confidence behavior
-- Evals / regression tests
-- 中文文件與架構說明
+## 這個作品完成的學習拼圖
 
-## Workflow
+- **Knowledge ingestion**：把文件載入成可搜尋的知識庫。
+- **Chunking strategy**：用 chunk size 和 overlap 保留上下文。
+- **Retrieval**：用相似度找出最相關段落，讓回答有依據。
+- **Citations**：回答附上來源，方便追查。
+- **Confidence gate**：信心不足時拒絕硬答，降低幻覺。
+- **RAG evals**：用 expected source document 測 retrieval 是否抓對資料。
+
+## 為什麼這是 Agentic Workflow 的重要部分
+
+Agent 不能只靠模型記憶回答，尤其是遇到公司文件、產品規則、客服政策、內部 SOP 時。它必須先找資料，再根據資料回答。
+
+這個專案示範的是 **retrieval-grounded workflow**：
 
 ```text
 Markdown knowledge base
-  -> Document Loader
-  -> Chunker with overlap
-  -> Term Vector Index
-  -> Retriever
-  -> Citation Answer Composer
-  -> Confidence Gate
+  -> Document Loader：讀取知識庫文件
+  -> Chunker with overlap：切段並保留上下文
+  -> Term Vector Index：建立可搜尋表示
+  -> Retriever：找出最相關段落
+  -> Citation Answer Composer：只根據 retrieved evidence 回答
+  -> Confidence Gate：信心不足時拒絕硬答
   -> Final Report
 ```
+
+RAG 在 agentic workflow 裡常扮演「讓 agent 有根據」的角色。它降低幻覺，也讓回答可以被追查。
 
 ## 快速開始
 
@@ -52,6 +63,20 @@ node src/cli.js "What should customer support agents avoid inventing?" --format 
 node src/cli.js "How should agentic workflows handle human review?" --output outputs/report.md
 ```
 
+## 範例問題
+
+```text
+What should customer support agents avoid inventing?
+```
+
+輸出會包含：
+
+- Answer
+- Confidence
+- Retrieved chunks
+- Low-confidence flag
+- Citations，例如 `customer-support-guardrails.md#1`
+
 ## 測試
 
 ```bash
@@ -67,22 +92,6 @@ npm test
 - out-of-scope low confidence
 - `evals/eval_cases.json` retrieval regression cases
 
-## 範例輸出摘要
-
-問題：
-
-```text
-What should customer support agents avoid inventing?
-```
-
-輸出會包含：
-
-- Answer
-- Confidence
-- Retrieved chunks
-- Low-confidence flag
-- Citations，例如 `customer-support-guardrails.md#1`
-
 ## 目前限制
 
 - 沒有使用真實 embedding model。
@@ -97,9 +106,3 @@ What should customer support agents avoid inventing?
 - 加入 answer faithfulness eval。
 - 加入 traces、latency、cost logging。
 - 建 Web UI 顯示 retrieval ranking 與 citations。
-
-## 履歷描述
-
-可以放在履歷上的 bullet：
-
-> Built a RAG knowledge base with document ingestion, overlapping chunking, cosine retrieval, citations, confidence gating, low-confidence fallback behavior, and regression evals for expected-source retrieval quality.
