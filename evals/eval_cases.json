@@ -1,0 +1,23 @@
+[
+  {
+    "name": "guardrails retrieval",
+    "question": "What should customer support agents avoid inventing?",
+    "expected_document": "customer-support-guardrails.md",
+    "minimum_confidence": 0.15,
+    "expected_low_confidence": false
+  },
+  {
+    "name": "rag evaluation retrieval",
+    "question": "How should RAG systems be evaluated?",
+    "expected_document": "rag-evaluation.md",
+    "minimum_confidence": 0.15,
+    "expected_low_confidence": false
+  },
+  {
+    "name": "out of scope question",
+    "question": "What is the best recipe for chocolate cake?",
+    "expected_document": null,
+    "minimum_confidence": 0,
+    "expected_low_confidence": true
+  }
+]

@@ -1,0 +1,17 @@
+{
+  "name": "rag-knowledgebase-evals",
+  "version": "0.1.0",
+  "description": "Deterministic RAG knowledge base demo with citations and evals.",
+  "type": "module",
+  "bin": {
+    "rag-kb": "./src/cli.js"
+  },
+  "scripts": {
+    "demo": "node src/cli.js \"How should we handle unsafe customer replies?\"",
+    "test": "node test/run-tests.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "license": "MIT"
+}
