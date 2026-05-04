@@ -1,5 +1,7 @@
 # RAG Knowledge Base with Evals
 
+[![Test](https://github.com/andrewzxlin/rag-knowledgebase-evals/actions/workflows/test.yml/badge.svg)](https://github.com/andrewzxlin/rag-knowledgebase-evals/actions/workflows/test.yml)
+
 一個用來展示 **LLM Engineer / RAG / Agentic Workflow** 基本能力的作品集專案。它會讀取本地知識庫文件，切 chunk，做 retrieval，產生有 citations 的回答，並用 eval cases 驗證 retrieval 品質與低信心行為。
 
 > 第一版不依賴外部 API，使用 deterministic term-vector retrieval。這讓專案 clone 後可以直接跑 demo 和 tests，也方便面試時解釋 RAG 系統的每個工程步驟。
